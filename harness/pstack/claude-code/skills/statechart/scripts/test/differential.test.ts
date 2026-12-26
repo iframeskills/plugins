@@ -405,9 +405,7 @@ test(
       }),
       {
         numRuns: Number(process.env.STATECHART_DIFFERENTIAL_RUNS ?? 20),
-        seed: process.env.STATECHART_DIFFERENTIAL_SEED
-          ? Number(process.env.STATECHART_DIFFERENTIAL_SEED)
-          : undefined,
+        seed: Number(process.env.STATECHART_DIFFERENTIAL_SEED ?? 1),
         includeErrorInReport: true,
       },
     );
