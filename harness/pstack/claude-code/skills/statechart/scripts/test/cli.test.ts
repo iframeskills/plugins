@@ -841,7 +841,9 @@ for (const [what, body, words] of [
 test("a view module that throws null stops the command with exit 2 and no stack trace", () => {
   const r = run(path.join(corpus, "Login"), { view: writeView("throw null;\n") });
   assert.equal(r.status, 2);
-  assert.equal(r.stderr, "null\n");
+  // Node prints source context before a thrown null (a different amount per version); the rule is the value on the last line and no stack frames.
+  assert.equal(r.stderr.trimEnd().split("\n").at(-1), "null");
+  assert.doesNotMatch(r.stderr, /^\s+at /m);
   assert.deepEqual(r.files, []);
   assert.deepEqual(r.configs, {});
 });

@@ -173,6 +173,17 @@ plugins/
 └── ...
 ```
 
+## Checks
+
+All checks run locally; there are no GitHub Actions workflows. Before opening a pull request, run:
+
+```
+scripts/check-in-container.sh   # in a container from a pinned Node 22 image, on a clean copy of the tree
+scripts/check.sh                # the same checks on this machine (needs Node 22 and npm)
+```
+
+Both run plugin validation, the skill size baseline, the generated pstack harness trees and the pstack skill script tests. Pass step names (`plugins`, `skill-sizes`, `harness-trees`, `pstack-tests`, `gate-tests`) to run only some.
+
 ## License
 
 MIT
